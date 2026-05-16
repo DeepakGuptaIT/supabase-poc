@@ -8,7 +8,8 @@
     "no-auth": "node examples/no-auth.js",
     "with-auth": "node examples/with-auth.js",
     "auth": "node auth.js",
-    "query-auth": "node queryWithAuth.js"
+    "query-auth": "node queryWithAuth.js",
+    "rest-api": "node examples/rest-api.js"
   },
   "keywords": [
     "supabase",

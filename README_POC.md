@@ -116,6 +116,14 @@ npm run query-auth
 
 This example reads `AUTH_TEST_EMAIL` and `AUTH_TEST_PASSWORD` from `.env`, signs in, and fetches data with an authenticated client.
 
+### 7. Run the REST API example
+
+```bash
+npm run rest-api
+```
+
+This demonstrates making direct HTTP requests to the Supabase REST API endpoint (`/rest/v1/`). No SDK is used—requests are made via raw HTTP with proper headers. Includes examples for fetching all products, fetching by ID, and creating new products.
+
 ## Important Notes
 
 - Keep `.env` private and do not commit it.

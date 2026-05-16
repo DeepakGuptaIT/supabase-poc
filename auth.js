@@ -1,8 +1,8 @@
 const { anonClient } = require('./src/supabaseClient');
 
 // Use test auth credentials from .env. If the values are missing, a temporary user email is generated.
-// const email = process.env.AUTH_TEST_EMAIL || `test${Math.random().toString(36).slice(2, 8)}@example.com`;
-let email = `test${Math.random().toString(36).slice(2, 8)}@example.com`;
+let email = process.env.AUTH_TEST_EMAIL || `test${Math.random().toString(36).slice(2, 8)}@example.com`;
+// let email = `test${Math.random().toString(36).slice(2, 8)}@example.com`;
 const password = process.env.AUTH_TEST_PASSWORD || 'Password123!';
 
 /**
@@ -48,10 +48,10 @@ async function main() {
     console.log('🔐 Running auth example');
     console.log(`Using email: ${email}`);
 
-    const { error: signUpError } = await signUp();
-    if (signUpError) {
-        console.warn('⚠️ Signup warning:', signUpError.message);
-    }
+    // const { error: signUpError } = await signUp();
+    // if (signUpError) {
+    //     console.warn('⚠️ Signup warning:', signUpError.message);
+    // }
 
     const session = await login();
     console.log('✅ Logged in successfully');
