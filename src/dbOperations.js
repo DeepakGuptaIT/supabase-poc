@@ -1,3 +1,6 @@
+/**
+ * Test whether the Supabase client can read from the users table.
+ */
 async function testConnection(client) {
     const { data, error } = await client.from('users').select('id, name, role').limit(3);
 
@@ -10,6 +13,9 @@ async function testConnection(client) {
     console.table(data);
 }
 
+/**
+ * Insert sample user and product rows for demonstration purposes.
+ */
 async function insertSampleData(client) {
     const timestamp = Date.now();
 
@@ -54,6 +60,9 @@ async function insertSampleData(client) {
     return { user, product1, product2 };
 }
 
+/**
+ * Fetch orders with related users and products using Supabase relational selects.
+ */
 async function getOrdersWithDetails(client) {
     const { data, error } = await client.from('orders').select(`
     id,

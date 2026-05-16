@@ -95,6 +95,11 @@ npm run no-auth
 
 This demonstrates anonymous client usage and reading data without user authentication.
 
+> Note: `no-auth.js` uses the anon key, so the target table must allow public access. Disable row-level security (RLS) for the `users` table or add a public policy before running this example.
+>
+> Example dashboard URL:
+> `http://supabase.com/dashboard/project/twbwutzbggtffmueqxdc/auth/policies?search=users&schema=public`
+
 ### 5. Run the auth example
 
 ```bash

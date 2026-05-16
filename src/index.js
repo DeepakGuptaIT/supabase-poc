@@ -1,6 +1,10 @@
 const { anonClient } = require('./supabaseClient');
 const { testConnection, insertSampleData, getOrdersWithDetails } = require('./dbOperations');
 
+/**
+ * Main application flow for the Supabase POC.
+ * Uses the anonymous client to run a connection test, insert sample rows, and display order relations.
+ */
 async function main() {
     console.log('🚀 Starting Supabase POC using src modules');
 

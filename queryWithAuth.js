@@ -1,6 +1,7 @@
 const { anonClient, getAuthClient } = require('./src/supabaseClient');
 const { getOrdersWithDetails } = require('./src/dbOperations');
 
+// Read auth credentials from .env. These must exist for this example.
 const email = process.env.AUTH_TEST_EMAIL;
 const password = process.env.AUTH_TEST_PASSWORD;
 
@@ -9,6 +10,9 @@ if (!email || !password) {
     process.exit(1);
 }
 
+/**
+ * Sign in using Supabase Auth and return the access token.
+ */
 async function signIn() {
     const { data, error } = await anonClient.auth.signInWithPassword({
         email,
@@ -22,6 +26,10 @@ async function signIn() {
     return data.session.access_token;
 }
 
+/**
+ * Main example flow for queryWithAuth.js.
+ * It signs in, creates an authenticated client, and runs authorized queries.
+ */
 async function main() {
     console.log('🔐 Running auth query example');
     console.log(`Using email: ${email}`);

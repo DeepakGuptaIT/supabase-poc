@@ -1,8 +1,13 @@
 const { anonClient } = require('./src/supabaseClient');
 
+// Use test auth credentials from .env. If the values are missing, a temporary user email is generated.
 const email = process.env.AUTH_TEST_EMAIL || `poc-user-${Date.now()}@example.com`;
 const password = process.env.AUTH_TEST_PASSWORD || 'Password123!';
 
+/**
+ * Create a user with Supabase Auth using the anonymous client.
+ * Existing users may return a 400 status if the user already exists.
+ */
 async function signUp() {
     const { data, error } = await anonClient.auth.signUp({
         email,
@@ -16,6 +21,10 @@ async function signUp() {
     return { data, error };
 }
 
+/**
+ * Sign in to Supabase using email/password credentials.
+ * Returns the authenticated session.
+ */
 async function login() {
     const { data, error } = await anonClient.auth.signInWithPassword({
         email,
@@ -29,6 +38,10 @@ async function login() {
     return data.session;
 }
 
+/**
+ * Main script for auth.js.
+ * This script creates or reuses a user and prints the resulting session details.
+ */
 async function main() {
     console.log('🔐 Running auth example');
     console.log(`Using email: ${email}`);
