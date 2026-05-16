@@ -1,7 +1,8 @@
 const { anonClient } = require('./src/supabaseClient');
 
 // Use test auth credentials from .env. If the values are missing, a temporary user email is generated.
-const email = process.env.AUTH_TEST_EMAIL || `poc-user-${Date.now()}@example.com`;
+// const email = process.env.AUTH_TEST_EMAIL || `test${Math.random().toString(36).slice(2, 8)}@example.com`;
+let email = `test${Math.random().toString(36).slice(2, 8)}@example.com`;
 const password = process.env.AUTH_TEST_PASSWORD || 'Password123!';
 
 /**
@@ -9,6 +10,7 @@ const password = process.env.AUTH_TEST_PASSWORD || 'Password123!';
  * Existing users may return a 400 status if the user already exists.
  */
 async function signUp() {
+    email = `test${Math.random().toString(36).slice(2, 8)}@example.com`;
     const { data, error } = await anonClient.auth.signUp({
         email,
         password
@@ -17,7 +19,7 @@ async function signUp() {
     if (error && error.status !== 400) {
         throw new Error(`Signup failed: ${error.message}`);
     }
-
+    console.log('Signup response:', data);
     return { data, error };
 }
 
@@ -54,7 +56,7 @@ async function main() {
     const session = await login();
     console.log('✅ Logged in successfully');
     console.log('User ID:', session.user?.id);
-    console.log('Access token:', session.access_token ? '[redacted]' : 'none');
+    console.log('Access token:', session.access_token ? session.access_token : 'none');
 }
 
 main().catch((err) => {
