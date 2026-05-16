@@ -1,0 +1,25 @@
+{
+  "name": "supabase-poc",
+  "version": "1.0.0",
+  "description": "Supabase proof-of-concept with env-based configuration and auth examples.",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "no-auth": "node examples/no-auth.js",
+    "with-auth": "node examples/with-auth.js",
+    "auth": "node auth.js",
+    "query-auth": "node queryWithAuth.js"
+  },
+  "keywords": [
+    "supabase",
+    "poc",
+    "nodejs"
+  ],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@supabase/supabase-js": "^2.103.0",
+    "dotenv": "^16.3.1"
+  }
+}
